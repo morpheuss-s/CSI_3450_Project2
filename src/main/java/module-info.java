@@ -11,6 +11,9 @@ module com.example.cs_3450_actualproject {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
 
+    // For JDBC
+    requires java.sql;
+
     opens com.example.cs_3450_actualproject to javafx.fxml;
     exports com.example.cs_3450_actualproject;
 }

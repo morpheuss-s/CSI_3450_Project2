@@ -13,61 +13,64 @@
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.cs_3450_actualproject.CourseController"
       spacing="15"
-      alignment="TOP_CENTER"
-      prefWidth="600"
-      prefHeight="400"
-      style="-fx-padding: 20;">
-    
-    <!-- Title -->
-    <Label text="Course Management"
-           style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+      alignment="TOP_CENTER">
 
-    <!-- Search Bar Row -->
-    <HBox spacing="10" alignment="CENTER">
-        <TextField fx:id="searchField"
-                   promptText="Search courses..."
-                   prefWidth="300"/>
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
 
-        <Button fx:id="searchButton"
-                text="Search"
-                prefWidth="80"
-                onAction="#OnSearchButtonClick"/>
+    <children>
+
+        <Label text="OU Course Catalog"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+            <children>
+                <TextField fx:id="searchField"
+                           promptText="Search by course name or number..."
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="searchButton"
+                        text="Search"
+                        onAction="#OnSearchButtonClick"/>
+
+            </children>
         </HBox>
 
-    <!-- TableView for displaying courses -->
-    <TableView fx:id="courseTable"
-               prefHeight="250"
-               prefWidth="560">
+        <TableView fx:id="courseTable"
+                   prefWidth="1100"
+                   prefHeight="600">
+            <columns>
+                <TableColumn fx:id="colNumber"
+                             text="Course #"
+                             prefWidth="120"/>
+                <TableColumn fx:id="colName"
+                             text="Course Name"
+                             prefWidth="350"/>
+                <TableColumn fx:id="colType"
+                             text="Type"
+                             prefWidth="120"/>
+                <TableColumn fx:id="colTerm"
+                             text="Term"
+                             prefWidth="150"/>
+                <TableColumn fx:id="colInstructor"
+                             text="Instructor"
+                             prefWidth="250"/>
+                <TableColumn fx:id="colCredits"
+                             text="Credits"
+                             prefWidth="80"/>
+            </columns>
+        </TableView>
 
-        <columns>
-            <TableColumn fx:id="colId"
-                          text="ID"
-                          prefWidth="60"/>
+        <Button fx:id="showCoursesButton"
+                text="Manage Students"
+                prefWidth="250"
+                style="-fx-font-size: 14px;"
+                onAction="#OnMyCoursesClick"/>
 
-            <TableColumn fx:id="colName"
-                          text="Course Name"
-                          prefWidth="250"/>
+        <Label fx:id="welcomeText"
+               text=""
+               style="-fx-font-size: 16px; -fx-text-fill: blue;"/>
 
-            <TableColumn fx:id="colInstructor"
-                          text="Instructor"
-                          prefWidth="150"/>
-
-            <TableColumn fx:id="colCredits"
-                          text="Credits"
-                          prefWidth="80"/>
-        </columns>
-
-    </TableView>
-
-    <!-- Button to show registered courses -->
-    <Button fx:id="showCoursesButton"
-            text="Show Registered Courses"
-            prefWidth="250"
-            style="-fx-font-size: 14px;"
-            onAction="#OnMyCoursesClick"/>
-
-    <Label fx:id="welcomeText"
-           text=""
-           style="-fx-font-size: 16px; -fx-text-fill: blue;" />
-
+    </children>
 </VBox>

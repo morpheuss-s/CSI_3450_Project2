@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.cs_3450_actualproject.StudentController"
+      spacing="15"
+      alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <children>
+
+        <Label text="Student Management"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <!-- form -->
+        <GridPane hgap="10" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT"/>
+                <ColumnConstraints prefWidth="200"/>
+                <ColumnConstraints prefWidth="200"/>
+            </columnConstraints>
+
+            <children>
+                <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="idField"
+                           promptText="e.g. 1001"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="First Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="firstNameField"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Last Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="lastNameField"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Major:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="majorCombo"
+                          prefWidth="200"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </children>
+        </GridPane>
+
+        <!-- buttons -->
+        <HBox spacing="10">
+            <children>
+                <Button text="Add"     onAction="#onAddStudent"     prefWidth="100"/>
+                <Button text="Update"  onAction="#onUpdateStudent"  prefWidth="100"/>
+                <Button text="Delete"  onAction="#onDeleteStudent"  prefWidth="100"/>
+                <Button text="Clear"   onAction="#onClearFields"    prefWidth="100"/>
+            </children>
+        </HBox>
+
+        <!-- table -->
+        <TableView fx:id="studentTable" prefWidth="600" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colId"         text="ID"          prefWidth="80"/>
+                <TableColumn fx:id="colFirstName"  text="First Name"  prefWidth="150"/>
+                <TableColumn fx:id="colLastName"   text="Last Name"   prefWidth="150"/>
+                <TableColumn fx:id="colMajor"      text="Major"       prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="statusLabel"
+               text=""
+               style="-fx-font-size: 14px; -fx-text-fill: blue;"/>
+
+    </children>
+</VBox>
