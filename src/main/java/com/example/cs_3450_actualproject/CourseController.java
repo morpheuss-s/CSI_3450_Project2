@@ -85,6 +85,26 @@ public class CourseController {
         }
     }
 
+    @FXML
+    protected void OnManageEnrollmentsClick() {
+        try {
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    CourseCatalog.class.getResource("enrollment_screen.fxml")
+            );
+            javafx.scene.Parent root = loader.load();
+
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setTitle("Course Enrollment");
+            stage.setScene(new javafx.scene.Scene(root, 1000, 700));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (welcomeText != null) {
+                welcomeText.setText("Failed to open enrollment screen: " + e.getMessage());
+            }
+        }
+    }
+
     private void loadCourses(String searchTerm) {
         ObservableList<Course> courses = FXCollections.observableArrayList();
 

@@ -62,11 +62,20 @@
             </columns>
         </TableView>
 
-        <Button fx:id="showCoursesButton"
-                text="Manage Students"
-                prefWidth="250"
-                style="-fx-font-size: 14px;"
-                onAction="#OnMyCoursesClick"/>
+        <HBox spacing="10" alignment="CENTER">
+            <children>
+                <Button fx:id="showCoursesButton"
+                        text="Manage Students"
+                        prefWidth="200"
+                        style="-fx-font-size: 14px;"
+                        onAction="#OnMyCoursesClick"/>
+                <Button text="Manage Enrollments"
+                        prefWidth="200"
+                        style="-fx-font-size: 14px;"
+                        onAction="#OnManageEnrollmentsClick"/>
+            </children>
+        </HBox>
+
 
         <Label fx:id="welcomeText"
                text=""

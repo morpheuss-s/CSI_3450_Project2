@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.cs_3450_actualproject.EnrollmentController"
+      spacing="15"
+      alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <children>
+
+        <Label text="Course Enrollment"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <!-- select student -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Student:"/>
+                <ComboBox fx:id="studentCombo"
+                          prefWidth="300"/>
+                <Button text="Refresh"
+                        onAction="#onRefreshStudentList"/>
+            </children>
+        </HBox>
+
+        <!-- enrolled table -->
+        <Label text="Current Enrollments"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="enrolledTable"
+                   prefWidth="900"
+                   prefHeight="200">
+            <columns>
+                <TableColumn fx:id="colEnrolledNumber" text="Course #"      prefWidth="120"/>
+                <TableColumn fx:id="colEnrolledName"   text="Course Name"   prefWidth="350"/>
+                <TableColumn fx:id="colEnrolledType"   text="Type"          prefWidth="200"/>
+                <TableColumn fx:id="colEnrolledCredits" text="Credits"      prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <Button text="Drop Selected Course"
+                onAction="#onDropEnrollment"
+                prefWidth="200"/>
+
+        <!-- available table -->
+        <Label text="Available Courses"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="availableTable"
+                   prefWidth="900"
+                   prefHeight="250">
+            <columns>
+                <TableColumn fx:id="colAvailNumber"  text="Course #"      prefWidth="120"/>
+                <TableColumn fx:id="colAvailName"    text="Course Name"   prefWidth="350"/>
+                <TableColumn fx:id="colAvailType"    text="Type"          prefWidth="200"/>
+                <TableColumn fx:id="colAvailCredits" text="Credits"       prefWidth="80"/>
+            </columns>
+        </TableView>
+
+        <Button text="Enroll in Selected Course"
+                onAction="#onEnrollInCourse"
+                prefWidth="220"/>
+
+        <Label fx:id="statusLabel"
+               text=""
+               style="-fx-font-size: 14px; -fx-text-fill: blue;"/>
+
+    </children>
+</VBox>

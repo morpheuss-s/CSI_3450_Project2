@@ -29,4 +29,9 @@ public class Student {
     public String getMajorName() {
         return majorName;
     }
+
+    @Override
+    public String toString() {
+        return studentId + " - " + firstName + " " + lastName;
+    }
 }
